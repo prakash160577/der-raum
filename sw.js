@@ -1,6 +1,6 @@
 // Der Raum – Service Worker
 // Version hochzählen bei jedem Deploy erzwingt Cache-Refresh bei allen Nutzern
-const CACHE_VERSION = 'v3';
+const CACHE_VERSION = 'v4';
 const CACHE_NAME = 'der-raum-' + CACHE_VERSION;
 
 // Installation: neuen Cache anlegen
