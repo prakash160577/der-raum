@@ -3,14 +3,21 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Der Raum</title>
+  <title>Der Raum – Dein KI-Begleiter zwischen Reiz und Reaktion</title>
+  <meta name="description" content="Der Raum ist der kostenlose KI-Begleiter zur Buchreihe „Der vergessene Moment“ von Alice Wittchow und Andi Kendlinger. Er begleitet dich in den Moment zwischen Reiz und Reaktion." />
+  <meta property="og:title" content="Der Raum – Dein Moment, Dein Raum" />
+  <meta property="og:description" content="Der kostenlose KI-Begleiter zur Buchreihe „Der vergessene Moment“." />
+  <meta property="og:image" content="https://der-raum.vercel.app/icon-512.png" />
+  <meta property="og:type" content="website" />
+  <link rel="icon" type="image/png" sizes="192x192" href="/icon-192.png" />
   <link rel="manifest" href="/manifest.json" />
   <link rel="apple-touch-icon" href="/icon-512.png" />
   <meta name="mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-title" content="Der Raum" />
   <meta name="theme-color" content="#f5f2ec" />
-  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;1,300;1,400&family=Jost:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="preload" href="/fonts/jost-latin-300-normal.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="/fonts/fonts.css" />
   <style>
     :root { --bg:#f5f2ec; --border:rgba(110,140,110,0.25); --accent:#6e8c6e; --accent-dark:#4f6b4f; --accent-soft:rgba(110,140,110,0.1); --text:#2e3028; --text-muted:#7a8070; --user-bubble:#dde8dd; --bot-bubble:#ffffff; --radius:18px; --shadow:0 2px 12px rgba(80,100,80,0.08); }
     * { box-sizing:border-box; margin:0; padding:0; }
@@ -38,7 +45,7 @@
     .book-title em { font-style:italic; color:var(--accent-dark); }
     .book-desc { font-size:12px; color:var(--text-muted); font-weight:300; line-height:1.6; margin-bottom:12px; }
     .book-link { font-size:12px; color:var(--accent); font-weight:400; }
-    .books-back { margin-top:20px; background:none; border:none; color:var(--text-muted); font-family:'Jost',sans-serif; font-size:13px; cursor:pointer; padding:8px 16px; touch-action:manipulation; }
+    .books-back { margin-top:20px; background:none; border:none; -webkit-tap-highlight-color:transparent; color:var(--text-muted); font-family:'Jost',sans-serif; font-size:13px; cursor:pointer; padding:8px 16px; touch-action:manipulation; }
     #app { display:none; width:100%; flex-direction:column; align-items:center; min-height:100vh; }
     header { width:100%; max-width:760px; padding:20px 20px 12px; text-align:center; border-bottom:1px solid var(--border); position:relative; }
     .lang-switch { position:absolute; top:16px; right:14px; background:none; border:1px solid var(--border); border-radius:20px; padding:5px 10px; font-size:13px; cursor:pointer; color:var(--text-muted); touch-action:manipulation; transition:all 0.2s; }
@@ -80,16 +87,20 @@
     .footer-support a:hover { color:var(--accent); }
     .danke-btn { background:var(--accent-soft); border:1px solid var(--border); color:var(--accent-dark); font-family:'Jost',sans-serif; font-size:13px; font-weight:400; padding:8px 24px; border-radius:30px; cursor:pointer; display:inline-block; transition:all 0.2s; touch-action:manipulation; }
     .danke-btn:hover { background:var(--accent); color:white; border-color:var(--accent); }
-    .footer-clear { background:none; border:none; color:#ccc; font-family:'Jost',sans-serif; font-size:11px; cursor:pointer; padding:2px 8px; touch-action:manipulation; }
+    .footer-clear { background:none; border:none; color:#a3a897; font-family:'Jost',sans-serif; font-size:11px; cursor:pointer; padding:2px 8px; touch-action:manipulation; }
     .footer-clear:hover { color:#c05050; }
     .share-btn { background:none; border:1px solid var(--border); color:var(--text-muted); font-family:'Jost',sans-serif; font-size:12px; font-weight:300; padding:6px 16px; border-radius:20px; cursor:pointer; touch-action:manipulation; transition:all 0.2s; }
     .share-btn:hover { border-color:var(--accent); color:var(--accent-dark); }
+    .bubble strong { font-weight:500; }
+    .bubble em { font-style:italic; }
+    .footer-legal { font-size:11px; color:var(--text-muted); font-weight:300; text-align:center; line-height:1.6; }
+    .footer-legal a { color:var(--text-muted); text-decoration:none; border-bottom:1px solid var(--border); }
+    .footer-legal a:hover { color:var(--accent-dark); }
     .error-banner { background:#fdf0f0; border:1px solid #f0c0c0; color:#c05050; border-radius:12px; padding:10px 14px; font-size:13px; margin-top:8px; }
     #micHint { display:none; font-size:11px; color:var(--text-muted); padding:5px 2px 0; font-weight:300; }
     @media(pointer:coarse){#micHint{display:block}}
     @media(max-width:480px){header{padding:18px 14px 12px} .subtitle{padding:0 44px} .chat-wrapper{padding:0 10px} .msg{max-width:93%} .bubble{font-size:14px}}
   </style>
-<!-- deploy: 2026-05-25T18:00:39.393Z -->
 </head>
 <body>
 
@@ -108,8 +119,8 @@
 
 <div id="booksScreen">
   <div class="books-eyebrow">Ich sag JA zu mir</div>
-  <h2>Die Buchreihe</h2>
-  <p class="books-subtitle">Verschiedene Türen in denselben Raum. Jedes Buch ein anderer Einstieg.</p>
+  <h2 id="booksTitle">Die Buchreihe</h2>
+  <p class="books-subtitle" id="booksSubtitle">Verschiedene Türen in denselben Raum. Jedes Buch ein anderer Einstieg.</p>
   <div class="books-grid">
     <a class="book-card" href="https://www.amazon.de/Nur-ein-Moment-vergessene-zwischen-ebook/dp/B0H1ZXCDG1" target="_blank" rel="noopener">
       <span class="book-nr">Buch 1 · Der vergessene Moment</span>
@@ -152,6 +163,7 @@
     <button class="danke-btn" id="booksBtn" ontouchend="openBooks(event)" onclick="openBooks(event)">📚 Die Bücher</button>
     <button class="share-btn" id="shareBtn" ontouchend="shareApp(event)" onclick="shareApp(event)">&#128279; App teilen</button>
     <button class="footer-clear" id="clearBtn">&#128465; Verlauf l&ouml;schen</button>
+    <div class="footer-legal"><span id="aiNote">KI-Begleiter · ersetzt keine Beratung oder Therapie</span><br><a href="https://ich-sag-ja-zu-mir.de/#impressum" target="_blank" rel="noopener">Impressum</a> · <a href="https://ich-sag-ja-zu-mir.de/#datenschutz" target="_blank" rel="noopener" id="privacyLink">Datenschutz</a></div>
   </div>
 </div>
 
@@ -163,24 +175,24 @@ var currentLang = "de";
 var NL = String.fromCharCode(10);
 
 var WELCOME = {
-  de: "Willkommen im Raum." + NL + NL + "Ich begleite dich durch die Buecher. Was bewegt dich gerade?",
+  de: "Willkommen im Raum." + NL + NL + "Ich begleite dich durch die Bücher. Was bewegt dich gerade?",
   en: "Welcome to the Space." + NL + NL + "I accompany you through the books. What is on your mind?",
-  es: "Bienvenido al Espacio." + NL + NL + "Te acompano a traves de los libros. Que te mueve ahora?",
-  fr: "Bienvenue dans l'Espace." + NL + NL + "Qu'est-ce qui vous anime?"
+  es: "Bienvenido al Espacio." + NL + NL + "Te acompaño a través de los libros. ¿Qué te mueve ahora?",
+  fr: "Bienvenue dans l'Espace." + NL + NL + "Je t'accompagne à travers les livres. Qu'est-ce qui t'anime en ce moment ?"
 };
 
 var WELCOME_BACK = {
-  de: "Willkommen zurueck. Was bewegt dich gerade?",
+  de: "Willkommen zurück. Was bewegt dich gerade?",
   en: "Welcome back. What is on your mind?",
-  es: "Bienvenido de nuevo. Que te mueve?",
-  fr: "Bienvenue. Qu'est-ce qui vous anime?"
+  es: "Bienvenido de nuevo. ¿Qué te mueve?",
+  fr: "Bon retour. Qu'est-ce qui t'anime en ce moment ?"
 };
 
 var T = {
-  de: { eyebrow:"Buchreihe", subtitle:"Dein pers&#246;nlicher Begleiter durch die Buchreihe", placeholder:"Schreib deine Frage ...", suggestions:["Was ist der Raum?","Bewusster reagieren","Leiden ist eine Wahl?","Innere Stille finden"], sender:"Der Raum", danke:"📚 Die Bücher", freeBtn:"Frei w&#228;hlbar", backBtn:"&#8592; Zur&#252;ck", clear:"&#128465; Verlauf l&#246;schen", clearConfirm:"Gespr&#228;chsverlauf wirklich l&#246;schen?", error:"Fehler: ", micHint:"&#127908; Tipp: Nutze das Mikrofon deiner Tastatur f&#252;r Spracheingabe" },
-  en: { eyebrow:"Book Series", subtitle:"Your personal companion through the book series", placeholder:"Write your question ...", suggestions:["What is the space?","React consciously","Suffering is a choice?","Finding inner silence"], sender:"The Space", danke:"📚 The Books", freeBtn:"Free amount", backBtn:"&#8592; Back", clear:"&#128465; Delete history", clearConfirm:"Really delete conversation history?", error:"Error: ", micHint:"&#127908; Tip: Use your keyboard's microphone for voice input" },
-  es: { eyebrow:"Serie de Libros", subtitle:"Tu acompa&#241;ante personal a trav&#233;s de la serie de libros", placeholder:"Escribe tu pregunta ...", suggestions:["Que es el espacio?","Reaccionar conscientemente","Sufrir es una eleccion?","Silencio interior"], sender:"El Espacio", danke:"📚 Los Libros", freeBtn:"Libre", backBtn:"&#8592; Volver", clear:"&#128465; Borrar historial", clearConfirm:"Realmente borrar el historial?", error:"Error: ", micHint:"&#127908; Consejo: Usa el micr&#243;fono de tu teclado para entrada de voz" },
-  fr: { eyebrow:"Collection de Livres", subtitle:"Votre compagnon personnel &#224; travers la collection de livres", placeholder:"Ecrivez votre question ...", suggestions:["Qu'est-ce que l'espace?","Reagir consciemment","Souffrir est un choix?","Silence interieur"], sender:"L'Espace", danke:"📚 Les Livres", freeBtn:"Libre", backBtn:"&#8592; Retour", clear:"&#128465; Supprimer l'historique", clearConfirm:"Vraiment supprimer l'historique?", error:"Erreur: ", micHint:"&#127908; Conseil: Utilise le micro de ton clavier pour la saisie vocale" }
+  de: { eyebrow:"Buchreihe", subtitle:"Dein pers&#246;nlicher Begleiter durch die Buchreihe", placeholder:"Schreib deine Frage ...", suggestions:["Was ist der Raum?","Bewusster reagieren","Leiden ist eine Wahl?","Innere Stille finden"], sender:"Der Raum", danke:"📚 Die Bücher", freeBtn:"Frei w&#228;hlbar", backBtn:"&#8592; Zur&#252;ck", clear:"&#128465; Verlauf l&#246;schen", clearConfirm:"Gespr&#228;chsverlauf wirklich l&#246;schen?", error:"Fehler: ", micHint:"&#127908; Tipp: Nutze das Mikrofon deiner Tastatur f&#252;r Spracheingabe", share:"&#128279; App teilen", copied:"Link kopiert", booksTitle:"Die Buchreihe", booksSub:"Verschiedene Türen in denselben Raum. Jedes Buch ein anderer Einstieg.", bookLink:"Auf Amazon lesen →", aiNote:"KI-Begleiter · ersetzt keine Beratung oder Therapie", privacy:"Datenschutz", netError:"Gerade besteht keine Verbindung. Bitte versuche es gleich noch einmal.", busy:"Der Raum braucht gerade einen Moment. Bitte versuche es gleich noch einmal." },
+  en: { eyebrow:"Book Series", subtitle:"Your personal companion through the book series", placeholder:"Write your question ...", suggestions:["What is the space?","React consciously","Suffering is a choice?","Finding inner silence"], sender:"The Space", danke:"📚 The Books", freeBtn:"Free amount", backBtn:"&#8592; Back", clear:"&#128465; Delete history", clearConfirm:"Really delete conversation history?", error:"Error: ", micHint:"&#127908; Tip: Use your keyboard's microphone for voice input", share:"&#128279; Share app", copied:"Link copied", booksTitle:"The Book Series", booksSub:"Different doors into the same space. Each book a different way in. Available in German.", bookLink:"View on Amazon →", aiNote:"AI companion · not a substitute for counselling or therapy", privacy:"Privacy", netError:"There is no connection right now. Please try again in a moment.", busy:"The Space needs a moment. Please try again shortly." },
+  es: { eyebrow:"Serie de Libros", subtitle:"Tu acompa&#241;ante personal a trav&#233;s de la serie de libros", placeholder:"Escribe tu pregunta ...", suggestions:["¿Qué es el espacio?","Reaccionar conscientemente","¿Sufrir es una elección?","Silencio interior"], sender:"El Espacio", danke:"📚 Los Libros", freeBtn:"Libre", backBtn:"&#8592; Volver", clear:"&#128465; Borrar historial", clearConfirm:"¿Borrar de verdad el historial?", error:"Error: ", micHint:"&#127908; Consejo: usa el micr&#243;fono de tu teclado para entrada de voz", share:"&#128279; Compartir app", copied:"Enlace copiado", booksTitle:"La serie de libros", booksSub:"Distintas puertas al mismo espacio. Cada libro, una entrada diferente. Disponibles en alemán.", bookLink:"Ver en Amazon →", aiNote:"Acompañante de IA · no sustituye asesoramiento ni terapia", privacy:"Privacidad", netError:"Ahora mismo no hay conexión. Inténtalo de nuevo en un momento.", busy:"El Espacio necesita un momento. Inténtalo de nuevo en breve." },
+  fr: { eyebrow:"Collection de Livres", subtitle:"Ton compagnon personnel &#224; travers la collection de livres", placeholder:"Écris ta question ...", suggestions:["Qu'est-ce que l'espace ?","Réagir consciemment","Souffrir est un choix ?","Silence intérieur"], sender:"L'Espace", danke:"📚 Les Livres", freeBtn:"Libre", backBtn:"&#8592; Retour", clear:"&#128465; Supprimer l'historique", clearConfirm:"Vraiment supprimer l'historique ?", error:"Erreur : ", micHint:"&#127908; Conseil : utilise le micro de ton clavier pour la saisie vocale", share:"&#128279; Partager l'app", copied:"Lien copié", booksTitle:"La série de livres", booksSub:"Différentes portes vers le même espace. Chaque livre, une autre entrée. Disponibles en allemand.", bookLink:"Voir sur Amazon →", aiNote:"Compagnon IA · ne remplace ni un accompagnement ni une thérapie", privacy:"Confidentialité", netError:"Pas de connexion pour le moment. Réessaie dans un instant.", busy:"L'Espace a besoin d'un instant. Réessaie dans un moment." }
 };
 
 function setLang(lang, e) {
@@ -234,6 +246,13 @@ function applyTranslations() {
   document.getElementById("booksBtn").textContent = t.danke;
   document.getElementById("clearBtn").innerHTML = t.clear;
   document.getElementById("micHint").innerHTML = t.micHint;
+  document.getElementById("shareBtn").innerHTML = t.share;
+  document.getElementById("booksTitle").textContent = t.booksTitle;
+  document.getElementById("booksSubtitle").textContent = t.booksSub;
+  document.querySelectorAll("#booksScreen .book-link").forEach(function(el) { el.textContent = t.bookLink; });
+  document.getElementById("aiNote").textContent = t.aiNote;
+  document.getElementById("privacyLink").textContent = t.privacy;
+  document.documentElement.lang = currentLang;
   var sugg = document.getElementById("suggestions");
   sugg.innerHTML = "";
   t.suggestions.forEach(function(s) {
@@ -290,7 +309,7 @@ function renderMessage(role, text, noScroll) {
   sender.textContent = role === "user" ? "Du" : T[currentLang].sender;
   var bubble = document.createElement("div");
   bubble.className = "bubble";
-  bubble.textContent = text;
+  if (role === "bot") { bubble.innerHTML = formatReply(text); } else { bubble.textContent = text; }
   wrap.appendChild(sender);
   wrap.appendChild(bubble);
   document.getElementById("chat").appendChild(wrap);
@@ -301,6 +320,16 @@ function renderMessage(role, text, noScroll) {
       scrollBottom();
     }
   }
+}
+
+function formatReply(text) {
+  var safe = String(text).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+  safe = safe.replace(/^#{1,6}\s+(.+)$/gm, "<strong>$1</strong>");
+  safe = safe.replace(/\*\*([^*\n]+?)\*\*/g, "<strong>$1</strong>");
+  safe = safe.replace(/__([^_\n]+?)__/g, "<strong>$1</strong>");
+  safe = safe.replace(/(^|[^*\w])\*(?!\s)([^*\n]+?)\*(?!\w)/g, "$1<em>$2</em>");
+  safe = safe.replace(/^\s*[-*]\s+/gm, "• ");
+  return safe;
 }
 
 function addTyping() {
@@ -352,12 +381,12 @@ function sendMessage() {
   .then(function(r) { return r.json().then(function(d) { return { ok: r.ok, data: d }; }); })
   .then(function(res) {
     removeTyping();
-    if (!res.ok) { showError(T[currentLang].error + (res.data.error || "?")); messages.pop(); }
+    if (!res.ok) { showError(T[currentLang].busy); messages.pop(); }
     else { var reply = res.data.reply || ""; messages.push({ role: "assistant", content: reply }); saveHistory(); renderMessage("bot", reply); }
     sendBtn.disabled = false; inputEl.focus();
   })
   .catch(function(err) {
-    removeTyping(); showError(T[currentLang].error + err.message); messages.pop();
+    removeTyping(); showError(T[currentLang].netError); messages.pop();
     sendBtn.disabled = false; inputEl.focus();
   });
 }
@@ -366,27 +395,33 @@ function sendMessage() {
 function shareApp(e) {
   if (e) { e.preventDefault(); e.stopPropagation(); }
   var shareText = {
-    de: "Vielleicht kennst du jemanden, dem diese App gerade eine Unterstuetzung sein koennte.",
+    de: "Vielleicht kennst du jemanden, dem diese App gerade eine Unterstützung sein könnte.",
     en: "Maybe you know someone who could benefit from this app right now.",
-    es: "Quizas conoces a alguien a quien esta app le podria ayudar ahora.",
-    fr: "Peut-etre connaissez-vous quelqu'un a qui cette app pourrait etre utile."
+    es: "Quizás conoces a alguien a quien esta app le podría ayudar ahora.",
+    fr: "Tu connais peut-être quelqu'un à qui cette app pourrait être utile."
   };
   var url = window.location.href.split("?")[0];
   if (navigator.share) {
     navigator.share({
-      title: "Der Raum - Dein Moment, Dein Raum",
+      title: "Der Raum – Dein Moment, Dein Raum",
       text: shareText[currentLang] || shareText.de,
       url: url
     }).catch(function() {});
   } else {
-    var dummy = document.createElement("input");
-    document.body.appendChild(dummy);
-    dummy.value = url;
-    dummy.select();
-    document.execCommand("copy");
-    document.body.removeChild(dummy);
-    alert("Link kopiert!");
+    var done = function() { alert(T[currentLang].copied + ": " + url); };
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(url).then(done, function() { fallbackCopy(url); done(); });
+    } else { fallbackCopy(url); done(); }
   }
+}
+
+function fallbackCopy(url) {
+  var dummy = document.createElement("input");
+  document.body.appendChild(dummy);
+  dummy.value = url;
+  dummy.select();
+  try { document.execCommand("copy"); } catch (ex) {}
+  document.body.removeChild(dummy);
 }
 
 var savedLang = localStorage.getItem(LANG_KEY);
